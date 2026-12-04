@@ -30,7 +30,7 @@ public sealed class Calendars
     /// Create a calendar
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Calendar"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateCalendarError"/> when the server returns an error response.</exception>
@@ -57,7 +57,7 @@ public sealed class Calendars
     /// Delete a calendar
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteCalendarError"/> when the server returns an error response.</exception>
@@ -84,7 +84,7 @@ public sealed class Calendars
     /// Retrieve a calendar
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Calendar"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RetrieveCalendarError"/> when the server returns an error response.</exception>
@@ -111,7 +111,7 @@ public sealed class Calendars
     /// Search calendars
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CalendarSearch200"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchCalendarsError"/> when the server returns an error response.</exception>
@@ -144,7 +144,7 @@ public sealed class Calendars
     /// Update a calendar
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Calendar"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateCalendarError"/> when the server returns an error response.</exception>

@@ -8,7 +8,7 @@ namespace Addevent.Models.Enums;
 /// The attendee's response to the event. The following responses are allowed: <c>going</c>, <c>maybe</c>, <c>not-going</c>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Attending>))]
-public sealed record Attending : OpenStringEnum<Attending>
+public sealed class Attending : OpenStringEnum<Attending>
 {
     private Attending(string value) : base(value)
     {

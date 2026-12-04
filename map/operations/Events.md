@@ -13,7 +13,7 @@ Accessor: `client.Events` · Source: `src/Addevent/Api/Events.cs` · 5 operation
   - required: `Body`
 - **Returns**: `Event`
 - **Error**: `ApiException<CreateEventError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInvalidRequestBody1400([NotNullWhen(true)] out InvalidRequestBody1400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetInvalidRequestBodyModel400([NotNullWhen(true)] out InvalidRequestBodyModel400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.Events` · Source: `src/Addevent/Api/Events.cs` · 5 operation
 | `EventInput` | `src/Addevent/Models/EventInput.cs` |
 | `Event` | `src/Addevent/Models/Event.cs` |
 | `CreateEventError` | `src/Addevent/Errors/CreateEventError.cs` |
-| `InvalidRequestBody1400` | `src/Addevent/Models/InvalidRequestBody1400.cs` |
+| `InvalidRequestBodyModel400` | `src/Addevent/Models/InvalidRequestBodyModel400.cs` |
 
 ### DeleteEvent
 
@@ -59,7 +59,7 @@ Accessor: `client.Events` · Source: `src/Addevent/Api/Events.cs` · 5 operation
 - **Query params (wire ← C#)**: `calendar_ids` ← `CalendarIds` (comma-separated), `event_ids` ← `EventIds` (comma-separated), `datetime_min` ← `DatetimeMin`, `datetime_max` ← `DatetimeMax`, `search` ← `Search`, `custom_data_key` ← `CustomDataKey`, `custom_data_value` ← `CustomDataValue`, `page` ← `Page`, `page_size` ← `PageSize`, `sort_by` ← `SortBy`, `sort_order` ← `SortOrder`
 - **Returns**: `EventSearch200`
 - **Error**: `ApiException<SearchEventsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInvalidQueryParameters1400([NotNullWhen(true)] out InvalidQueryParameters1400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetInvalidQueryParametersSearchEvents400([NotNullWhen(true)] out InvalidQueryParametersSearchEvents400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -68,7 +68,7 @@ Accessor: `client.Events` · Source: `src/Addevent/Api/Events.cs` · 5 operation
 | `SortOrder` | `src/Addevent/Models/Enums/SortOrder.cs` |
 | `EventSearch200` | `src/Addevent/Models/EventSearch200.cs` |
 | `SearchEventsError` | `src/Addevent/Errors/SearchEventsError.cs` |
-| `InvalidQueryParameters1400` | `src/Addevent/Models/InvalidQueryParameters1400.cs` |
+| `InvalidQueryParametersSearchEvents400` | `src/Addevent/Models/InvalidQueryParametersSearchEvents400.cs` |
 
 ### UpdateEvent
 
@@ -77,7 +77,7 @@ Accessor: `client.Events` · Source: `src/Addevent/Api/Events.cs` · 5 operation
   - required: `EventId`, `Body`
 - **Returns**: `Event`
 - **Error**: `ApiException<UpdateEventError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInvalidRequestBody1400([NotNullWhen(true)] out InvalidRequestBody1400? value)` [400] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetInvalidRequestBodyModel400([NotNullWhen(true)] out InvalidRequestBodyModel400? value)` [400] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -85,5 +85,5 @@ Accessor: `client.Events` · Source: `src/Addevent/Api/Events.cs` · 5 operation
 | `EventInputUpdate` | `src/Addevent/Models/EventInputUpdate.cs` |
 | `Event` | `src/Addevent/Models/Event.cs` |
 | `UpdateEventError` | `src/Addevent/Errors/UpdateEventError.cs` |
-| `InvalidRequestBody1400` | `src/Addevent/Models/InvalidRequestBody1400.cs` |
+| `InvalidRequestBodyModel400` | `src/Addevent/Models/InvalidRequestBodyModel400.cs` |
 

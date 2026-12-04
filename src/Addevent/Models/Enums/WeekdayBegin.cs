@@ -8,7 +8,7 @@ namespace Addevent.Models.Enums;
 /// The day of the week that the calendar starts on. Values are <c>sunday</c> or <c>monday</c>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<WeekdayBegin>))]
-public sealed record WeekdayBegin : OpenStringEnum<WeekdayBegin>
+public sealed class WeekdayBegin : OpenStringEnum<WeekdayBegin>
 {
     private WeekdayBegin(string value) : base(value)
     {

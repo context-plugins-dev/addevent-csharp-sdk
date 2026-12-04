@@ -9,37 +9,39 @@ namespace Addevent.Errors;
 
 public sealed class SearchRsvpAttendeesError : ApiError
 {
-    private readonly Optional<InvalidQueryParameters1400> _invalidQueryParameters1400Value;
+    private readonly Optional<InvalidQueryParametersSearchRsvpAttendees400> _invalidQueryParametersSearchRsvpAttendees400Value;
 
-    private SearchRsvpAttendeesError(Optional<InvalidQueryParameters1400> invalidQueryParameters1400Value,
+    private SearchRsvpAttendeesError(Optional<InvalidQueryParametersSearchRsvpAttendees400> invalidQueryParametersSearchRsvpAttendees400Value,
         Optional<RawError> fallback) : base(fallback)
     {
-        _invalidQueryParameters1400Value = invalidQueryParameters1400Value;
+        _invalidQueryParametersSearchRsvpAttendees400Value = invalidQueryParametersSearchRsvpAttendees400Value;
     }
 
-    private static SearchRsvpAttendeesError AsInvalidQueryParameters1400(InvalidQueryParameters1400 value) =>
-        new(Optional<InvalidQueryParameters1400>.Some(value), default);
+    private static SearchRsvpAttendeesError AsInvalidQueryParametersSearchRsvpAttendees400(InvalidQueryParametersSearchRsvpAttendees400 value) =>
+        new(Optional<InvalidQueryParametersSearchRsvpAttendees400>.Some(value), default);
 
     private static SearchRsvpAttendeesError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetInvalidQueryParameters1400([NotNullWhen(true)] out InvalidQueryParameters1400? value) =>
-        _invalidQueryParameters1400Value.TryGetValue(out value);
+    public bool TryGetInvalidQueryParametersSearchRsvpAttendees400([NotNullWhen(true)] out InvalidQueryParametersSearchRsvpAttendees400? value) =>
+        _invalidQueryParametersSearchRsvpAttendees400Value.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<InvalidQueryParameters1400, TResult> onInvalidQueryParameters1400,
+    public TResult Match<TResult>(Func<InvalidQueryParametersSearchRsvpAttendees400, TResult> onInvalidQueryParametersSearchRsvpAttendees400,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetInvalidQueryParameters1400(
-                out var invalidQueryParameters1400Value) => onInvalidQueryParameters1400(
-                invalidQueryParameters1400Value),
+            _ when TryGetInvalidQueryParametersSearchRsvpAttendees400(
+                out var invalidQueryParametersSearchRsvpAttendees400Value) => onInvalidQueryParametersSearchRsvpAttendees400(
+                invalidQueryParametersSearchRsvpAttendees400Value),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(SearchRsvpAttendeesError)} holds no value.")
         };
 
-    public void Match(Action<InvalidQueryParameters1400> onInvalidQueryParameters1400, Action<RawError> otherwise)
+    public void Match(Action<InvalidQueryParametersSearchRsvpAttendees400> onInvalidQueryParametersSearchRsvpAttendees400,
+        Action<RawError> otherwise)
     {
-        if (TryGetInvalidQueryParameters1400(out var invalidQueryParameters1400Value)) onInvalidQueryParameters1400(
-            invalidQueryParameters1400Value);
+        if (TryGetInvalidQueryParametersSearchRsvpAttendees400(
+            out var invalidQueryParametersSearchRsvpAttendees400Value)) onInvalidQueryParametersSearchRsvpAttendees400(
+            invalidQueryParametersSearchRsvpAttendees400Value);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(SearchRsvpAttendeesError)} holds no value.");
     }
@@ -47,7 +49,8 @@ public sealed class SearchRsvpAttendeesError : ApiError
     private static Task<SearchRsvpAttendeesError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<InvalidQueryParameters1400>().As(AsInvalidQueryParameters1400),
+            400 => response.Json<InvalidQueryParametersSearchRsvpAttendees400>().As(
+                AsInvalidQueryParametersSearchRsvpAttendees400),
             _ => response.RawBody().As(AsFallback)
         };
 

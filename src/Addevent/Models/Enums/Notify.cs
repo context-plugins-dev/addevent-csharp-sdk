@@ -15,7 +15,7 @@ namespace Addevent.Models.Enums;
 /// </para>
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Notify>))]
-public sealed record Notify : OpenStringEnum<Notify>
+public sealed class Notify : OpenStringEnum<Notify>
 {
     private Notify(string value) : base(value)
     {

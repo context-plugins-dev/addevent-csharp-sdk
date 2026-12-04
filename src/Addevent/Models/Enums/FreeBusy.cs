@@ -11,7 +11,7 @@ namespace Addevent.Models.Enums;
 /// * <c>default</c>: the event uses the user's default free/busy setting
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<FreeBusy>))]
-public sealed record FreeBusy : OpenStringEnum<FreeBusy>
+public sealed class FreeBusy : OpenStringEnum<FreeBusy>
 {
     private FreeBusy(string value) : base(value)
     {

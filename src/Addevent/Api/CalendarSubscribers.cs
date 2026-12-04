@@ -30,7 +30,7 @@ public sealed class CalendarSubscribers
     /// Delete a calendar subscriber
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteCalendarSubscriberError"/> when the server returns an error response.</exception>
@@ -57,7 +57,7 @@ public sealed class CalendarSubscribers
     /// Retrieve a calendar subscriber
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Subscriber"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RetrieveCalendarSubscriberError"/> when the server returns an error response.</exception>
@@ -84,7 +84,7 @@ public sealed class CalendarSubscribers
     /// Search calendar subscribers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriberSearch200"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchCalendarSubscribersError"/> when the server returns an error response.</exception>

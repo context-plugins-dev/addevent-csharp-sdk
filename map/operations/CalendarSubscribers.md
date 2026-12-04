@@ -42,7 +42,7 @@ Accessor: `client.CalendarSubscribers` · Source: `src/Addevent/Api/CalendarSubs
 - **Query params (wire ← C#)**: `calendar_ids` ← `CalendarIds` (comma-separated), `status` ← `Status`, `page` ← `Page`, `page_size` ← `PageSize`, `sort_by` ← `SortBy`, `sort_order` ← `SortOrder`
 - **Returns**: `SubscriberSearch200`
 - **Error**: `ApiException<SearchCalendarSubscribersError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInvalidQueryParameters1400([NotNullWhen(true)] out InvalidQueryParameters1400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetInvalidQueryParametersSearchCalendarSubscribers400([NotNullWhen(true)] out InvalidQueryParametersSearchCalendarSubscribers400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -52,5 +52,5 @@ Accessor: `client.CalendarSubscribers` · Source: `src/Addevent/Api/CalendarSubs
 | `SortOrder` | `src/Addevent/Models/Enums/SortOrder.cs` |
 | `SubscriberSearch200` | `src/Addevent/Models/SubscriberSearch200.cs` |
 | `SearchCalendarSubscribersError` | `src/Addevent/Errors/SearchCalendarSubscribersError.cs` |
-| `InvalidQueryParameters1400` | `src/Addevent/Models/InvalidQueryParameters1400.cs` |
+| `InvalidQueryParametersSearchCalendarSubscribers400` | `src/Addevent/Models/InvalidQueryParametersSearchCalendarSubscribers400.cs` |
 

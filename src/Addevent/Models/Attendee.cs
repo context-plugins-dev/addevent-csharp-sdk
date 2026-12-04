@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Addevent.Core.Extensions;
 using Addevent.Core.Models;
 using Addevent.Core.Validation;
 using Addevent.Core.Validation.Attributes;
@@ -41,14 +45,22 @@ public record Attendee
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("rsvp_form_data")]
-    public object? RsvpFormData { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? RsvpFormData
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// The names of the input fields for the RSVP form. The names of these input fields can be matched to the values entered by the attendee using the keys of both objects.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("rsvp_form_labels")]
-    public object? RsvpFormLabels { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? RsvpFormLabels
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// The user's location where they subscribed to a calendar or RSVPd to an event. Note that for users that are located in regions covered by GDPR, this data is automatically annonymized. You can also choose to annonymize all geolcation data collection for your account from your settings page.
@@ -73,4 +85,42 @@ public record Attendee
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Attendee? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && EventId.ValueEquals(other.EventId)
+            && Email.ValueEquals(other.Email)
+            && Attending.ValueEquals(other.Attending)
+            && RsvpFormData.ValueEquals(other.RsvpFormData)
+            && RsvpFormLabels.ValueEquals(other.RsvpFormLabels)
+            && GeoLocation.ValueEquals(other.GeoLocation)
+            && Created.ValueEquals(other.Created)
+            && Modified.ValueEquals(other.Modified)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(EventId);
+        hash.AddValue(Email);
+        hash.AddValue(Attending);
+        hash.AddValue(RsvpFormData);
+        hash.AddValue(RsvpFormLabels);
+        hash.AddValue(GeoLocation);
+        hash.AddValue(Created);
+        hash.AddValue(Modified);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

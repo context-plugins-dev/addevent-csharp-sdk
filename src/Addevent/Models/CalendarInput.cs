@@ -1,5 +1,9 @@
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Addevent.Core.Extensions;
 using Addevent.Core.Models;
 using Addevent.Core.Validation.Attributes;
 using Addevent.Models.Enums;
@@ -75,8 +79,50 @@ public record CalendarInput
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("custom_data")]
-    public object? CustomData { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? CustomData
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CalendarInput? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Title.ValueEquals(other.Title)
+            && Timezone.ValueEquals(other.Timezone)
+            && WeekdayBegin.ValueEquals(other.WeekdayBegin)
+            && Description.ValueEquals(other.Description)
+            && InternalName.ValueEquals(other.InternalName)
+            && CalendarColor.ValueEquals(other.CalendarColor)
+            && LandingPageTemplateId.ValueEquals(other.LandingPageTemplateId)
+            && EmbeddableCalendarTemplateId.ValueEquals(other.EmbeddableCalendarTemplateId)
+            && CustomData.ValueEquals(other.CustomData)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Title);
+        hash.AddValue(Timezone);
+        hash.AddValue(WeekdayBegin);
+        hash.AddValue(Description);
+        hash.AddValue(InternalName);
+        hash.AddValue(CalendarColor);
+        hash.AddValue(LandingPageTemplateId);
+        hash.AddValue(EmbeddableCalendarTemplateId);
+        hash.AddValue(CustomData);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

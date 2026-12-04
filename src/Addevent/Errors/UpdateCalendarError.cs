@@ -9,20 +9,20 @@ namespace Addevent.Errors;
 
 public sealed class UpdateCalendarError : ApiError
 {
-    private readonly Optional<InvalidRequestBody1400> _invalidRequestBody1400Value;
+    private readonly Optional<InvalidRequestBodyModel400> _invalidRequestBodyModel400Value;
 
     private readonly Optional<RawError> _noContentValue;
 
-    private UpdateCalendarError(Optional<InvalidRequestBody1400> invalidRequestBody1400Value,
+    private UpdateCalendarError(Optional<InvalidRequestBodyModel400> invalidRequestBodyModel400Value,
         Optional<RawError> noContentValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _invalidRequestBody1400Value = invalidRequestBody1400Value;
+        _invalidRequestBodyModel400Value = invalidRequestBodyModel400Value;
         _noContentValue = noContentValue;
     }
 
-    private static UpdateCalendarError AsInvalidRequestBody1400(InvalidRequestBody1400 value) =>
-        new(Optional<InvalidRequestBody1400>.Some(value), default, default);
+    private static UpdateCalendarError AsInvalidRequestBodyModel400(InvalidRequestBodyModel400 value) =>
+        new(Optional<InvalidRequestBodyModel400>.Some(value), default, default);
 
     private static UpdateCalendarError AsNoContent(RawError value) =>
         new(default, Optional<RawError>.Some(value), default);
@@ -30,29 +30,30 @@ public sealed class UpdateCalendarError : ApiError
     private static UpdateCalendarError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetInvalidRequestBody1400([NotNullWhen(true)] out InvalidRequestBody1400? value) =>
-        _invalidRequestBody1400Value.TryGetValue(out value);
+    public bool TryGetInvalidRequestBodyModel400([NotNullWhen(true)] out InvalidRequestBodyModel400? value) =>
+        _invalidRequestBodyModel400Value.TryGetValue(out value);
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<InvalidRequestBody1400, TResult> onInvalidRequestBody1400,
+    public TResult Match<TResult>(Func<InvalidRequestBodyModel400, TResult> onInvalidRequestBodyModel400,
         Func<RawError, TResult> onNoContent,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetInvalidRequestBody1400(out var invalidRequestBody1400Value) => onInvalidRequestBody1400(
-                invalidRequestBody1400Value),
+            _ when TryGetInvalidRequestBodyModel400(
+                out var invalidRequestBodyModel400Value) => onInvalidRequestBodyModel400(
+                invalidRequestBodyModel400Value),
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(UpdateCalendarError)} holds no value.")
         };
 
-    public void Match(Action<InvalidRequestBody1400> onInvalidRequestBody1400,
+    public void Match(Action<InvalidRequestBodyModel400> onInvalidRequestBodyModel400,
         Action<RawError> onNoContent,
         Action<RawError> otherwise)
     {
-        if (TryGetInvalidRequestBody1400(out var invalidRequestBody1400Value)) onInvalidRequestBody1400(
-            invalidRequestBody1400Value);
+        if (TryGetInvalidRequestBodyModel400(out var invalidRequestBodyModel400Value)) onInvalidRequestBodyModel400(
+            invalidRequestBodyModel400Value);
         else if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(UpdateCalendarError)} holds no value.");
@@ -61,7 +62,7 @@ public sealed class UpdateCalendarError : ApiError
     private static Task<UpdateCalendarError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<InvalidRequestBody1400>().As(AsInvalidRequestBody1400),
+            400 => response.Json<InvalidRequestBodyModel400>().As(AsInvalidRequestBodyModel400),
             404 => response.RawBody().As(AsNoContent),
             _ => response.RawBody().As(AsFallback)
         };

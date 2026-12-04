@@ -1,5 +1,9 @@
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Addevent.Core.Extensions;
 using Addevent.Core.Models;
 using Addevent.Core.Validation;
 using Addevent.Core.Validation.Attributes;
@@ -47,8 +51,40 @@ public record AttendeeInput
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("rsvp_form_data")]
-    public object? RsvpFormData { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? RsvpFormData
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(AttendeeInput? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Email.ValueEquals(other.Email)
+            && Attending.ValueEquals(other.Attending)
+            && Notify.ValueEquals(other.Notify)
+            && RsvpFormData.ValueEquals(other.RsvpFormData)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Email);
+        hash.AddValue(Attending);
+        hash.AddValue(Notify);
+        hash.AddValue(RsvpFormData);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

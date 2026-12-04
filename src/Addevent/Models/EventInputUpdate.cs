@@ -1,5 +1,9 @@
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Addevent.Core.Extensions;
 using Addevent.Core.Models;
 using Addevent.Core.Validation;
 using Addevent.Core.Validation.Attributes;
@@ -199,8 +203,72 @@ public record EventInputUpdate
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("custom_data")]
-    public object? CustomData { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? CustomData
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(EventInputUpdate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Title.ValueEquals(other.Title)
+            && CalendarId.ValueEquals(other.CalendarId)
+            && DatetimeStart.ValueEquals(other.DatetimeStart)
+            && DatetimeEnd.ValueEquals(other.DatetimeEnd)
+            && AllDayEvent.ValueEquals(other.AllDayEvent)
+            && Timezone.ValueEquals(other.Timezone)
+            && RecurringRule.ValueEquals(other.RecurringRule)
+            && Description.ValueEquals(other.Description)
+            && InternalName.ValueEquals(other.InternalName)
+            && Location.ValueEquals(other.Location)
+            && LocationId.ValueEquals(other.LocationId)
+            && OrganizerName.ValueEquals(other.OrganizerName)
+            && OrganizerEmail.ValueEquals(other.OrganizerEmail)
+            && Reminder.ValueEquals(other.Reminder)
+            && Color.ValueEquals(other.Color)
+            && FreeBusy.ValueEquals(other.FreeBusy)
+            && LandingPageTemplateId.ValueEquals(other.LandingPageTemplateId)
+            && RsvpEnabled.ValueEquals(other.RsvpEnabled)
+            && RsvpFormId.ValueEquals(other.RsvpFormId)
+            && CustomData.ValueEquals(other.CustomData)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Title);
+        hash.AddValue(CalendarId);
+        hash.AddValue(DatetimeStart);
+        hash.AddValue(DatetimeEnd);
+        hash.AddValue(AllDayEvent);
+        hash.AddValue(Timezone);
+        hash.AddValue(RecurringRule);
+        hash.AddValue(Description);
+        hash.AddValue(InternalName);
+        hash.AddValue(Location);
+        hash.AddValue(LocationId);
+        hash.AddValue(OrganizerName);
+        hash.AddValue(OrganizerEmail);
+        hash.AddValue(Reminder);
+        hash.AddValue(Color);
+        hash.AddValue(FreeBusy);
+        hash.AddValue(LandingPageTemplateId);
+        hash.AddValue(RsvpEnabled);
+        hash.AddValue(RsvpFormId);
+        hash.AddValue(CustomData);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

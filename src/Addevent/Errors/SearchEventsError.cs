@@ -9,37 +9,39 @@ namespace Addevent.Errors;
 
 public sealed class SearchEventsError : ApiError
 {
-    private readonly Optional<InvalidQueryParameters1400> _invalidQueryParameters1400Value;
+    private readonly Optional<InvalidQueryParametersSearchEvents400> _invalidQueryParametersSearchEvents400Value;
 
-    private SearchEventsError(Optional<InvalidQueryParameters1400> invalidQueryParameters1400Value,
+    private SearchEventsError(Optional<InvalidQueryParametersSearchEvents400> invalidQueryParametersSearchEvents400Value,
         Optional<RawError> fallback) : base(fallback)
     {
-        _invalidQueryParameters1400Value = invalidQueryParameters1400Value;
+        _invalidQueryParametersSearchEvents400Value = invalidQueryParametersSearchEvents400Value;
     }
 
-    private static SearchEventsError AsInvalidQueryParameters1400(InvalidQueryParameters1400 value) =>
-        new(Optional<InvalidQueryParameters1400>.Some(value), default);
+    private static SearchEventsError AsInvalidQueryParametersSearchEvents400(InvalidQueryParametersSearchEvents400 value) =>
+        new(Optional<InvalidQueryParametersSearchEvents400>.Some(value), default);
 
     private static SearchEventsError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetInvalidQueryParameters1400([NotNullWhen(true)] out InvalidQueryParameters1400? value) =>
-        _invalidQueryParameters1400Value.TryGetValue(out value);
+    public bool TryGetInvalidQueryParametersSearchEvents400([NotNullWhen(true)] out InvalidQueryParametersSearchEvents400? value) =>
+        _invalidQueryParametersSearchEvents400Value.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<InvalidQueryParameters1400, TResult> onInvalidQueryParameters1400,
+    public TResult Match<TResult>(Func<InvalidQueryParametersSearchEvents400, TResult> onInvalidQueryParametersSearchEvents400,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetInvalidQueryParameters1400(
-                out var invalidQueryParameters1400Value) => onInvalidQueryParameters1400(
-                invalidQueryParameters1400Value),
+            _ when TryGetInvalidQueryParametersSearchEvents400(
+                out var invalidQueryParametersSearchEvents400Value) => onInvalidQueryParametersSearchEvents400(
+                invalidQueryParametersSearchEvents400Value),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(SearchEventsError)} holds no value.")
         };
 
-    public void Match(Action<InvalidQueryParameters1400> onInvalidQueryParameters1400, Action<RawError> otherwise)
+    public void Match(Action<InvalidQueryParametersSearchEvents400> onInvalidQueryParametersSearchEvents400,
+        Action<RawError> otherwise)
     {
-        if (TryGetInvalidQueryParameters1400(out var invalidQueryParameters1400Value)) onInvalidQueryParameters1400(
-            invalidQueryParameters1400Value);
+        if (TryGetInvalidQueryParametersSearchEvents400(
+            out var invalidQueryParametersSearchEvents400Value)) onInvalidQueryParametersSearchEvents400(
+            invalidQueryParametersSearchEvents400Value);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(SearchEventsError)} holds no value.");
     }
@@ -47,7 +49,7 @@ public sealed class SearchEventsError : ApiError
     private static Task<SearchEventsError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<InvalidQueryParameters1400>().As(AsInvalidQueryParameters1400),
+            400 => response.Json<InvalidQueryParametersSearchEvents400>().As(AsInvalidQueryParametersSearchEvents400),
             _ => response.RawBody().As(AsFallback)
         };
 

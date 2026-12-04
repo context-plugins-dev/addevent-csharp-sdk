@@ -2,6 +2,8 @@
 
 Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
+
 > Source: [AddeventClient](src/Addevent/AddeventClient.cs)
 
 ## CalendarSubscribers
@@ -174,9 +176,9 @@ try
 }
 catch (ApiException<SearchCalendarSubscribersError> ex)
 {
-    if (ex.Error.TryGetInvalidQueryParameters1400(out var error))
+    if (ex.Error.TryGetInvalidQueryParametersSearchCalendarSubscribers400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidQueryParameters1400
+        // TODO: Handle 'error' of type InvalidQueryParametersSearchCalendarSubscribers400
     }
 }
 ```
@@ -244,9 +246,9 @@ try
 }
 catch (ApiException<CreateCalendarError> ex)
 {
-    if (ex.Error.TryGetInvalidRequestBody1400(out var error))
+    if (ex.Error.TryGetInvalidRequestBodyModel400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidRequestBody1400
+        // TODO: Handle 'error' of type InvalidRequestBodyModel400
     }
 }
 ```
@@ -444,9 +446,9 @@ try
 }
 catch (ApiException<SearchCalendarsError> ex)
 {
-    if (ex.Error.TryGetInvalidQueryParameters1400(out var error))
+    if (ex.Error.TryGetInvalidQueryParametersSearchCalendars400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidQueryParameters1400
+        // TODO: Handle 'error' of type InvalidQueryParametersSearchCalendars400
     }
 }
 ```
@@ -514,9 +516,9 @@ try
 }
 catch (ApiException<UpdateCalendarError> ex)
 {
-    if (ex.Error.TryGetInvalidRequestBody1400(out var error))
+    if (ex.Error.TryGetInvalidRequestBodyModel400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidRequestBody1400
+        // TODO: Handle 'error' of type InvalidRequestBodyModel400
     }
 }
 ```
@@ -596,9 +598,9 @@ try
 }
 catch (ApiException<CreateEventError> ex)
 {
-    if (ex.Error.TryGetInvalidRequestBody1400(out var error))
+    if (ex.Error.TryGetInvalidRequestBodyModel400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidRequestBody1400
+        // TODO: Handle 'error' of type InvalidRequestBodyModel400
     }
 }
 ```
@@ -793,9 +795,9 @@ try
 }
 catch (ApiException<SearchEventsError> ex)
 {
-    if (ex.Error.TryGetInvalidQueryParameters1400(out var error))
+    if (ex.Error.TryGetInvalidQueryParametersSearchEvents400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidQueryParameters1400
+        // TODO: Handle 'error' of type InvalidQueryParametersSearchEvents400
     }
 }
 ```
@@ -872,9 +874,9 @@ try
 }
 catch (ApiException<UpdateEventError> ex)
 {
-    if (ex.Error.TryGetInvalidRequestBody1400(out var error))
+    if (ex.Error.TryGetInvalidRequestBodyModel400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidRequestBody1400
+        // TODO: Handle 'error' of type InvalidRequestBodyModel400
     }
 }
 ```
@@ -946,9 +948,9 @@ try
 }
 catch (ApiException<CreateRsvpAttendeeError> ex)
 {
-    if (ex.Error.TryGetInvalidRequestBody1400(out var error))
+    if (ex.Error.TryGetInvalidRequestBodyModel400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidRequestBody1400
+        // TODO: Handle 'error' of type InvalidRequestBodyModel400
     }
 }
 ```
@@ -1146,9 +1148,9 @@ try
 }
 catch (ApiException<SearchRsvpAttendeesError> ex)
 {
-    if (ex.Error.TryGetInvalidQueryParameters1400(out var error))
+    if (ex.Error.TryGetInvalidQueryParametersSearchRsvpAttendees400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidQueryParameters1400
+        // TODO: Handle 'error' of type InvalidQueryParametersSearchRsvpAttendees400
     }
 }
 ```
@@ -1216,9 +1218,9 @@ try
 }
 catch (ApiException<UpdateRsvpAttendeeError> ex)
 {
-    if (ex.Error.TryGetInvalidRequestBody1400(out var error))
+    if (ex.Error.TryGetInvalidRequestBodyModel400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidRequestBody1400
+        // TODO: Handle 'error' of type InvalidRequestBodyModel400
     }
 }
 ```
@@ -1286,9 +1288,9 @@ try
 }
 catch (ApiException<ListCalendarTemplatesError> ex)
 {
-    if (ex.Error.TryGetInvalidQueryParameters1400(out var error))
+    if (ex.Error.TryGetInvalidQueryParametersModel400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidQueryParameters1400
+        // TODO: Handle 'error' of type InvalidQueryParametersModel400
     }
 }
 ```
@@ -1352,9 +1354,9 @@ try
 }
 catch (ApiException<ListEventTemplatesError> ex)
 {
-    if (ex.Error.TryGetInvalidQueryParameters1400(out var error))
+    if (ex.Error.TryGetInvalidQueryParametersModel400(out var error))
     {
-        // TODO: Handle 'error' of type InvalidQueryParameters1400
+        // TODO: Handle 'error' of type InvalidQueryParametersModel400
     }
 }
 ```

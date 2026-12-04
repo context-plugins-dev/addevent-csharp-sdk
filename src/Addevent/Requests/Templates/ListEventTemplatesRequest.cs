@@ -10,5 +10,5 @@ public sealed record ListEventTemplatesRequest
     /// <summary>
     /// The type of event template to return. The only allowed value is <c>event-landing</c>.
     /// </summary>
-    public Type1 Type { get; init; } = Type1.EventLanding;
+    public TypeListEventTemplates Type { get; init; } = TypeListEventTemplates.EventLanding;
 }

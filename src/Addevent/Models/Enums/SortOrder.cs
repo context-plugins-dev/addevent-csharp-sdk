@@ -5,7 +5,7 @@ using Addevent.Core.Enum;
 namespace Addevent.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SortOrder>))]
-public sealed record SortOrder : OpenStringEnum<SortOrder>
+public sealed class SortOrder : OpenStringEnum<SortOrder>
 {
     private SortOrder(string value) : base(value)
     {

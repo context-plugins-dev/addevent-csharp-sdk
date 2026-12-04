@@ -13,7 +13,7 @@ Accessor: `client.Templates` · Source: `src/Addevent/Api/Templates.cs` · 3 ope
 - **Query params (wire ← C#)**: `type` ← `Type`
 - **Returns**: `IReadOnlyList<Template>`
 - **Error**: `ApiException<ListCalendarTemplatesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInvalidQueryParameters1400([NotNullWhen(true)] out InvalidQueryParameters1400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetInvalidQueryParametersModel400([NotNullWhen(true)] out InvalidQueryParametersModel400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.Templates` · Source: `src/Addevent/Api/Templates.cs` · 3 ope
 | `TypeEnum` | `src/Addevent/Models/Enums/TypeEnum.cs` |
 | `Template` | `src/Addevent/Models/Template.cs` |
 | `ListCalendarTemplatesError` | `src/Addevent/Errors/ListCalendarTemplatesError.cs` |
-| `InvalidQueryParameters1400` | `src/Addevent/Models/InvalidQueryParameters1400.cs` |
+| `InvalidQueryParametersModel400` | `src/Addevent/Models/InvalidQueryParametersModel400.cs` |
 
 ### ListEventTemplates
 
@@ -30,15 +30,15 @@ Accessor: `client.Templates` · Source: `src/Addevent/Api/Templates.cs` · 3 ope
 - **Query params (wire ← C#)**: `type` ← `Type`
 - **Returns**: `IReadOnlyList<Template>`
 - **Error**: `ApiException<ListEventTemplatesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInvalidQueryParameters1400([NotNullWhen(true)] out InvalidQueryParameters1400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetInvalidQueryParametersModel400([NotNullWhen(true)] out InvalidQueryParametersModel400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ListEventTemplatesRequest` | `src/Addevent/Requests/Templates/ListEventTemplatesRequest.cs` |
-| `Type1` | `src/Addevent/Models/Enums/Type1.cs` |
+| `TypeListEventTemplates` | `src/Addevent/Models/Enums/TypeListEventTemplates.cs` |
 | `Template` | `src/Addevent/Models/Template.cs` |
 | `ListEventTemplatesError` | `src/Addevent/Errors/ListEventTemplatesError.cs` |
-| `InvalidQueryParameters1400` | `src/Addevent/Models/InvalidQueryParameters1400.cs` |
+| `InvalidQueryParametersModel400` | `src/Addevent/Models/InvalidQueryParametersModel400.cs` |
 
 ### ListRsvpForms
 

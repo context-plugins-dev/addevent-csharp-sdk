@@ -5,7 +5,7 @@ using Addevent.Core.Enum;
 namespace Addevent.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SortByCalendarAndEventRsvpAttendeesApi>))]
-public sealed record SortByCalendarAndEventRsvpAttendeesApi : OpenStringEnum<SortByCalendarAndEventRsvpAttendeesApi>
+public sealed class SortByCalendarAndEventRsvpAttendeesApi : OpenStringEnum<SortByCalendarAndEventRsvpAttendeesApi>
 {
     private SortByCalendarAndEventRsvpAttendeesApi(string value) : base(value)
     {

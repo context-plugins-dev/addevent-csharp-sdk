@@ -13,7 +13,7 @@ Accessor: `client.RsvpAttendees` · Source: `src/Addevent/Api/RsvpAttendees.cs` 
   - required: `EventId`, `Body`
 - **Returns**: `Attendee`
 - **Error**: `ApiException<CreateRsvpAttendeeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInvalidRequestBody1400([NotNullWhen(true)] out InvalidRequestBody1400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetInvalidRequestBodyModel400([NotNullWhen(true)] out InvalidRequestBodyModel400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.RsvpAttendees` · Source: `src/Addevent/Api/RsvpAttendees.cs` 
 | `AttendeeInput` | `src/Addevent/Models/AttendeeInput.cs` |
 | `Attendee` | `src/Addevent/Models/Attendee.cs` |
 | `CreateRsvpAttendeeError` | `src/Addevent/Errors/CreateRsvpAttendeeError.cs` |
-| `InvalidRequestBody1400` | `src/Addevent/Models/InvalidRequestBody1400.cs` |
+| `InvalidRequestBodyModel400` | `src/Addevent/Models/InvalidRequestBodyModel400.cs` |
 
 ### DeleteRsvpAttendee
 
@@ -59,17 +59,17 @@ Accessor: `client.RsvpAttendees` · Source: `src/Addevent/Api/RsvpAttendees.cs` 
 - **Query params (wire ← C#)**: `calendar_ids` ← `CalendarIds` (comma-separated), `event_ids` ← `EventIds` (comma-separated), `attending` ← `Attending`, `page` ← `Page`, `page_size` ← `PageSize`, `sort_by` ← `SortBy`, `sort_order` ← `SortOrder`
 - **Returns**: `AttendeeSearch200`
 - **Error**: `ApiException<SearchRsvpAttendeesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInvalidQueryParameters1400([NotNullWhen(true)] out InvalidQueryParameters1400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetInvalidQueryParametersSearchRsvpAttendees400([NotNullWhen(true)] out InvalidQueryParametersSearchRsvpAttendees400? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SearchRsvpAttendeesRequest` | `src/Addevent/Requests/RsvpAttendees/SearchRsvpAttendeesRequest.cs` |
-| `Attending1` | `src/Addevent/Models/Enums/Attending1.cs` |
+| `AttendingSearchRsvpAttendees` | `src/Addevent/Models/Enums/AttendingSearchRsvpAttendees.cs` |
 | `SortByCalendarAndEventRsvpAttendeesApi` | `src/Addevent/Models/Enums/SortByCalendarAndEventRsvpAttendeesApi.cs` |
 | `SortOrder` | `src/Addevent/Models/Enums/SortOrder.cs` |
 | `AttendeeSearch200` | `src/Addevent/Models/AttendeeSearch200.cs` |
 | `SearchRsvpAttendeesError` | `src/Addevent/Errors/SearchRsvpAttendeesError.cs` |
-| `InvalidQueryParameters1400` | `src/Addevent/Models/InvalidQueryParameters1400.cs` |
+| `InvalidQueryParametersSearchRsvpAttendees400` | `src/Addevent/Models/InvalidQueryParametersSearchRsvpAttendees400.cs` |
 
 ### UpdateRsvpAttendee
 
@@ -78,7 +78,7 @@ Accessor: `client.RsvpAttendees` · Source: `src/Addevent/Api/RsvpAttendees.cs` 
   - required: `AttendeeId`, `Body`
 - **Returns**: `Attendee`
 - **Error**: `ApiException<UpdateRsvpAttendeeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInvalidRequestBody1400([NotNullWhen(true)] out InvalidRequestBody1400? value)` [400] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetInvalidRequestBodyModel400([NotNullWhen(true)] out InvalidRequestBodyModel400? value)` [400] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -86,5 +86,5 @@ Accessor: `client.RsvpAttendees` · Source: `src/Addevent/Api/RsvpAttendees.cs` 
 | `AttendeeInput` | `src/Addevent/Models/AttendeeInput.cs` |
 | `Attendee` | `src/Addevent/Models/Attendee.cs` |
 | `UpdateRsvpAttendeeError` | `src/Addevent/Errors/UpdateRsvpAttendeeError.cs` |
-| `InvalidRequestBody1400` | `src/Addevent/Models/InvalidRequestBody1400.cs` |
+| `InvalidRequestBodyModel400` | `src/Addevent/Models/InvalidRequestBodyModel400.cs` |
 

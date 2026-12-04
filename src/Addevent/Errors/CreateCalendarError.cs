@@ -9,36 +9,37 @@ namespace Addevent.Errors;
 
 public sealed class CreateCalendarError : ApiError
 {
-    private readonly Optional<InvalidRequestBody1400> _invalidRequestBody1400Value;
+    private readonly Optional<InvalidRequestBodyModel400> _invalidRequestBodyModel400Value;
 
-    private CreateCalendarError(Optional<InvalidRequestBody1400> invalidRequestBody1400Value,
+    private CreateCalendarError(Optional<InvalidRequestBodyModel400> invalidRequestBodyModel400Value,
         Optional<RawError> fallback) : base(fallback)
     {
-        _invalidRequestBody1400Value = invalidRequestBody1400Value;
+        _invalidRequestBodyModel400Value = invalidRequestBodyModel400Value;
     }
 
-    private static CreateCalendarError AsInvalidRequestBody1400(InvalidRequestBody1400 value) =>
-        new(Optional<InvalidRequestBody1400>.Some(value), default);
+    private static CreateCalendarError AsInvalidRequestBodyModel400(InvalidRequestBodyModel400 value) =>
+        new(Optional<InvalidRequestBodyModel400>.Some(value), default);
 
     private static CreateCalendarError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetInvalidRequestBody1400([NotNullWhen(true)] out InvalidRequestBody1400? value) =>
-        _invalidRequestBody1400Value.TryGetValue(out value);
+    public bool TryGetInvalidRequestBodyModel400([NotNullWhen(true)] out InvalidRequestBodyModel400? value) =>
+        _invalidRequestBodyModel400Value.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<InvalidRequestBody1400, TResult> onInvalidRequestBody1400,
+    public TResult Match<TResult>(Func<InvalidRequestBodyModel400, TResult> onInvalidRequestBodyModel400,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetInvalidRequestBody1400(out var invalidRequestBody1400Value) => onInvalidRequestBody1400(
-                invalidRequestBody1400Value),
+            _ when TryGetInvalidRequestBodyModel400(
+                out var invalidRequestBodyModel400Value) => onInvalidRequestBodyModel400(
+                invalidRequestBodyModel400Value),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(CreateCalendarError)} holds no value.")
         };
 
-    public void Match(Action<InvalidRequestBody1400> onInvalidRequestBody1400, Action<RawError> otherwise)
+    public void Match(Action<InvalidRequestBodyModel400> onInvalidRequestBodyModel400, Action<RawError> otherwise)
     {
-        if (TryGetInvalidRequestBody1400(out var invalidRequestBody1400Value)) onInvalidRequestBody1400(
-            invalidRequestBody1400Value);
+        if (TryGetInvalidRequestBodyModel400(out var invalidRequestBodyModel400Value)) onInvalidRequestBodyModel400(
+            invalidRequestBodyModel400Value);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(CreateCalendarError)} holds no value.");
     }
@@ -46,7 +47,7 @@ public sealed class CreateCalendarError : ApiError
     private static Task<CreateCalendarError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<InvalidRequestBody1400>().As(AsInvalidRequestBody1400),
+            400 => response.Json<InvalidRequestBodyModel400>().As(AsInvalidRequestBodyModel400),
             _ => response.RawBody().As(AsFallback)
         };
 

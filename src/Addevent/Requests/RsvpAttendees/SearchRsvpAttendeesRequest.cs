@@ -22,7 +22,7 @@ public sealed record SearchRsvpAttendeesRequest
     /// <summary>
     /// Only return attendees that RSVP'd with a specific response. Allowed values are <c>going</c>, <c>maybe</c>, <c>not-going</c>.
     /// </summary>
-    public IReadOnlyList<Attending1>? Attending { get; init; }
+    public IReadOnlyList<AttendingSearchRsvpAttendees>? Attending { get; init; }
 
     /// <summary>
     /// Page number of the search results. The first page of results is <c>page=1</c>.

@@ -19,7 +19,6 @@ public sealed class AddeventClient
         var queryParameterFactory = new QueryParameterFactory([]);
         var templateParamsFactory = new TemplateParamsFactory([]);
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
-        var httpStatusPolicy = new HttpStatusPolicy([]);
         var headersFactory = new HeadersFactory([
             new HeaderParam("User-Agent", "AddeventClient/v2.14.0 CSharp"),
             new HeaderParam("X-APIMatic-Lang", "CSharp"),
@@ -28,7 +27,8 @@ public sealed class AddeventClient
             new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
             new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime),
         ]);
-        var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry, options.TimeProvider);
+        var retryPolicy = new RetryPolicy(options.Retry, options.TimeProvider);
+        var sendTimeout = SendTimeout.Create(options.Timeout, options.TimeProvider);
         var httpLogger = new HttpLogger(
             options.Logging.WithEnvironmentDefaults("ADDEVENT_LOG"),
             "AddeventClient",
@@ -38,9 +38,9 @@ public sealed class AddeventClient
             new RawClient(
                 httpClient,
                 urlFactory,
-                httpStatusPolicy,
                 headersFactory,
-                resiliencePipelineFactory,
+                retryPolicy,
+                sendTimeout,
                 httpLogger,
                 options.Hooks,
                 responseContexts);

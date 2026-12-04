@@ -1,10 +1,12 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Addevent.Core.Extensions;
 using Addevent.Core.Models;
 
 namespace Addevent.Models;
 
-public record InvalidRequestBody1400
+public record InvalidRequestBodyModel400
 {
     /// <summary>
     /// A UUID which can be used to troubleshoot the error.
@@ -29,4 +31,30 @@ public record InvalidRequestBody1400
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(InvalidRequestBodyModel400? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ErrorId.ValueEquals(other.ErrorId)
+            && ErrorMessage.ValueEquals(other.ErrorMessage)
+            && PropertyValidationErrors.ValueEquals(other.PropertyValidationErrors)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ErrorId);
+        hash.AddValue(ErrorMessage);
+        hash.AddValue(PropertyValidationErrors);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

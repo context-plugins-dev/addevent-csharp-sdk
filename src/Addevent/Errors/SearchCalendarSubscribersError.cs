@@ -9,38 +9,41 @@ namespace Addevent.Errors;
 
 public sealed class SearchCalendarSubscribersError : ApiError
 {
-    private readonly Optional<InvalidQueryParameters1400> _invalidQueryParameters1400Value;
+    private readonly Optional<InvalidQueryParametersSearchCalendarSubscribers400> _invalidQueryParametersSearchCalendarSubscribers400Value;
 
-    private SearchCalendarSubscribersError(Optional<InvalidQueryParameters1400> invalidQueryParameters1400Value,
+    private SearchCalendarSubscribersError(Optional<InvalidQueryParametersSearchCalendarSubscribers400> invalidQueryParametersSearchCalendarSubscribers400Value,
         Optional<RawError> fallback) : base(fallback)
     {
-        _invalidQueryParameters1400Value = invalidQueryParameters1400Value;
+        _invalidQueryParametersSearchCalendarSubscribers400Value =
+            invalidQueryParametersSearchCalendarSubscribers400Value;
     }
 
-    private static SearchCalendarSubscribersError AsInvalidQueryParameters1400(InvalidQueryParameters1400 value) =>
-        new(Optional<InvalidQueryParameters1400>.Some(value), default);
+    private static SearchCalendarSubscribersError AsInvalidQueryParametersSearchCalendarSubscribers400(InvalidQueryParametersSearchCalendarSubscribers400 value) =>
+        new(Optional<InvalidQueryParametersSearchCalendarSubscribers400>.Some(value), default);
 
     private static SearchCalendarSubscribersError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetInvalidQueryParameters1400([NotNullWhen(true)] out InvalidQueryParameters1400? value) =>
-        _invalidQueryParameters1400Value.TryGetValue(out value);
+    public bool TryGetInvalidQueryParametersSearchCalendarSubscribers400([NotNullWhen(true)] out InvalidQueryParametersSearchCalendarSubscribers400? value) =>
+        _invalidQueryParametersSearchCalendarSubscribers400Value.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<InvalidQueryParameters1400, TResult> onInvalidQueryParameters1400,
+    public TResult Match<TResult>(Func<InvalidQueryParametersSearchCalendarSubscribers400, TResult> onInvalidQueryParametersSearchCalendarSubscribers400,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetInvalidQueryParameters1400(
-                out var invalidQueryParameters1400Value) => onInvalidQueryParameters1400(
-                invalidQueryParameters1400Value),
+            _ when TryGetInvalidQueryParametersSearchCalendarSubscribers400(
+                out var invalidQueryParametersSearchCalendarSubscribers400Value) => onInvalidQueryParametersSearchCalendarSubscribers400(
+                invalidQueryParametersSearchCalendarSubscribers400Value),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(SearchCalendarSubscribersError)} holds no value.")
         };
 
-    public void Match(Action<InvalidQueryParameters1400> onInvalidQueryParameters1400, Action<RawError> otherwise)
+    public void Match(Action<InvalidQueryParametersSearchCalendarSubscribers400> onInvalidQueryParametersSearchCalendarSubscribers400,
+        Action<RawError> otherwise)
     {
-        if (TryGetInvalidQueryParameters1400(out var invalidQueryParameters1400Value)) onInvalidQueryParameters1400(
-            invalidQueryParameters1400Value);
+        if (TryGetInvalidQueryParametersSearchCalendarSubscribers400(
+            out var invalidQueryParametersSearchCalendarSubscribers400Value)) onInvalidQueryParametersSearchCalendarSubscribers400(
+            invalidQueryParametersSearchCalendarSubscribers400Value);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(SearchCalendarSubscribersError)} holds no value.");
     }
@@ -48,7 +51,8 @@ public sealed class SearchCalendarSubscribersError : ApiError
     private static Task<SearchCalendarSubscribersError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<InvalidQueryParameters1400>().As(AsInvalidQueryParameters1400),
+            400 => response.Json<InvalidQueryParametersSearchCalendarSubscribers400>().As(
+                AsInvalidQueryParametersSearchCalendarSubscribers400),
             _ => response.RawBody().As(AsFallback)
         };
 

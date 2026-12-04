@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Addevent.Core.Extensions;
 using Addevent.Core.Models;
 
 namespace Addevent.Models;
@@ -98,7 +102,11 @@ public record Calendar
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("custom_data")]
-    public object? CustomData { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? CustomData
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// The public URL to the calendar landing page. Used for sharing the calendar.
@@ -130,4 +138,60 @@ public record Calendar
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Calendar? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && UniqueKey.ValueEquals(other.UniqueKey)
+            && Title.ValueEquals(other.Title)
+            && Timezone.ValueEquals(other.Timezone)
+            && WeekdayBegin.ValueEquals(other.WeekdayBegin)
+            && IsDefaultCalendar.ValueEquals(other.IsDefaultCalendar)
+            && Description.ValueEquals(other.Description)
+            && InternalName.ValueEquals(other.InternalName)
+            && CalendarColor.ValueEquals(other.CalendarColor)
+            && PaletteId.ValueEquals(other.PaletteId)
+            && LandingPageTemplateId.ValueEquals(other.LandingPageTemplateId)
+            && EmbeddableCalendarTemplateId.ValueEquals(other.EmbeddableCalendarTemplateId)
+            && Stats.ValueEquals(other.Stats)
+            && CustomData.ValueEquals(other.CustomData)
+            && LinkLong.ValueEquals(other.LinkLong)
+            && LinkShort.ValueEquals(other.LinkShort)
+            && Created.ValueEquals(other.Created)
+            && Modified.ValueEquals(other.Modified)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(UniqueKey);
+        hash.AddValue(Title);
+        hash.AddValue(Timezone);
+        hash.AddValue(WeekdayBegin);
+        hash.AddValue(IsDefaultCalendar);
+        hash.AddValue(Description);
+        hash.AddValue(InternalName);
+        hash.AddValue(CalendarColor);
+        hash.AddValue(PaletteId);
+        hash.AddValue(LandingPageTemplateId);
+        hash.AddValue(EmbeddableCalendarTemplateId);
+        hash.AddValue(Stats);
+        hash.AddValue(CustomData);
+        hash.AddValue(LinkLong);
+        hash.AddValue(LinkShort);
+        hash.AddValue(Created);
+        hash.AddValue(Modified);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

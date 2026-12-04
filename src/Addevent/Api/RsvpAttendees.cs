@@ -30,7 +30,7 @@ public sealed class RsvpAttendees
     /// Create an RSVP attendee
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Attendee"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateRsvpAttendeeError"/> when the server returns an error response.</exception>
@@ -57,7 +57,7 @@ public sealed class RsvpAttendees
     /// Delete an RSVP attendee
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteRsvpAttendeeError"/> when the server returns an error response.</exception>
@@ -84,7 +84,7 @@ public sealed class RsvpAttendees
     /// Retrieve an RSVP attendee
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Attendee"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RetrieveRsvpAttendeeError"/> when the server returns an error response.</exception>
@@ -111,7 +111,7 @@ public sealed class RsvpAttendees
     /// Search RSVP attendees
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AttendeeSearch200"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchRsvpAttendeesError"/> when the server returns an error response.</exception>
@@ -146,7 +146,7 @@ public sealed class RsvpAttendees
     /// Update an RSVP attendee
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Attendee"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateRsvpAttendeeError"/> when the server returns an error response.</exception>
